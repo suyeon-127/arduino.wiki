@@ -24,8 +24,8 @@ Host: localhost
 | i_board_list | Number | true | | 게시판 종류 |
 | board_list_nm | string | true | | 게시판 이름 |
 | board_title | string | true | | 게시글 제목 |
-| i_user | Number | true | | 사용자 고유 번호 |
-| user_nm | string | true | | user table join |
+| board.i_user | Number | true | | 게시글 작성자 고유 번호 |
+| board.user_nm | string | true | | 게시글 작성자 이름 |
 | m_dt | Date | true | current_timestamp() | 수정 시간 |
 | count(i_favorite_board) | Number | true |  | 게시글 좋아요 수 |
 | board_hit | Number | true | | 조회수 |
@@ -38,8 +38,8 @@ Content-Type: application/json;charset-UTF-8
    "i_board_list" : 2,
    "board_list_nm" : "공지사항",
    "board_title" : "긴급점검 공지",
-   "i_user" : "1"
-   "user_nm" : "어드민"
+   "board.i_user" : "1"
+   "board.user_nm" : "어드민"
    "m_dt" : "2022-02-16 16:49:06"
    "count(i_favorite_board)" : "35"
    "board_hit" : "216"
@@ -89,7 +89,7 @@ Content-Type: application/json;charset-UTF-8
 | i_board_list | Number | true |  | 게시판 고유 번호 |
 | board_title | string | true |  | 게시글 제목 |
 | board_ctnt | string | true |  | 게시글 내용 |
-| i_user | Number | true |  | 사용자 고유 번호 |
+| session.i_user | Number | true |  | 사용자 고유 번호 |
 
 #### Request HTTP Example:
 ```css
@@ -101,7 +101,7 @@ Host: localhost
    "i_board_list" : "2"
    "board_title" : "긴급점검 공지"
    "board_ctnt" : "서버 문제로 인해 긴급점검 예정입니다."
-   "i_user" : "1"
+   "session.i_user" : "1"
 
 }
 ```
@@ -132,6 +132,7 @@ Content-Type: application/json;charset-UTF-8
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
 |:---|:---|:---|:---| :--- |
 | i_board | Number | true |  | 게시글 고유 번호 |
+| session.i_user | Number | true |  | 사용자 고유 번호 |
 
 #### Request HTTP Example:
 ```css
@@ -141,6 +142,7 @@ Accept: application/json;charset-UTF-8
 Host: localhost
 {
    "i_board" : "1"
+   "session.i_user" : "1"
 }
 ```
 ### Response
@@ -175,7 +177,7 @@ Content-Type: application/json;charset-UTF-8
 | i_board_list | Number | true |  | 게시판 종류 |
 | board_title | string | true |  | 게시글 제목 |
 | board_ctnt | string | true |  | 게시글 내용 |
-| i_user | Number | true |  | 사용자 고유 번호 |
+| session.i_user | Number | true |  | 사용자 고유 번호 |
 
 #### Request HTTP Example:
 ```css
@@ -187,7 +189,7 @@ Host: localhost
   "i_board_list" : "2"
    "board_title" : "긴급점검 공지"
    "board_ctnt" : "서버 문제 긴급점검 완료했습니다."
-   "i_user" : "1"
+   "session.i_user" : "1"
 }
 ```
 ### Response
@@ -219,7 +221,7 @@ Content-Type: application/json;charset-UTF-8
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
 |:---|:---|:---|:---| :--- |
 | i_board | Number | true |  | 게시글 고유 번호 |
-| i_user | Number | true |  | 사용자 고유 번호 |
+| session.i_user | Number | true |  | 사용자 고유 번호 |
 
 #### Request HTTP Example:
 ```css
@@ -273,19 +275,49 @@ Host: localhost
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
 |:---|:---|:---|:---| :--- |
 | board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
-| board_title | string | true | | 게시글 제목 |
+| board_ctnt | string | true | | 게시글 내용 |
+| i_board_list | Number | true | | 게시판 고유 번호 |
+| board_list_nm | string | true | | 게시판 이름 |
+| board_hit| Number | true | | 조회수 |
+| m_dt | string | true | current_timestamp() | 수정 시간 |
+| board.i_user | Number | true | | 게시글 작성자 고유 번호 |
+| board.user_nm | string | true | | 게시글 작성자 이름 |
+| count(i_favorite_board) | Number | true | | 게시글 좋아요 수 |
+| count(i_board_scrap) | Number | true | | 게시글 스크랩 수 |
+| i_cmt | Number | true | | 댓글 고유 번호 |
+| cmt.i_user | Number | true | | 댓글 작성자 고유 번호 |
+| cmd.user_nm | string | true | | 댓글 작성자 이름 |
+| bundle_ctnt | string | true | | 댓글 내용 |
+| bundle_id | Number | true | | 메인 댓글 고유 번호 |
+| bundle_order | Number | true | | 메인, 서브 댓글 구분 |
+| bundle_secret_state | Number | true | | 공개, 비밀 댓글 구분 |
+| count(i_favorite_cmt) | Number | true | | 댓글 좋아요 수 |
+| session.i_user | Number | true | | 사용자 고유 번호 |
+
 
 #### Response HTTP Example:
 ```css
 HTTP/1.1 200 OK
 Content-Type: application/json;charset-UTF-8
 {
+   "board_title" : "긴급점검 공지",
+   "board_ctnt" : "서버문제 긴급점검 완료했습니다",
+   "i_board_list" : "2",
    "board_list_nm" : "공지사항",
+   "board_hit" : "852",
+   "m_dt" : "2022-02-16 18:24:52",
+   "board.i_user" : "1",
+   "board.user_nm" : "어드민",
+   "count(i_favorite_board)" : "20",
+   "count(i_board_scrap)" : "100",
+   "i_cmt" : "1",
+   "cmt.i_user" : "4",
+   "cmt.user_nm" : "어드민",
+   "bundle_ctnt" : "감사합니다",
+   "bundle_id" : "1",
+   "bundle_order" : "0",
+   "bundle_secret_state" : "0"
+   "count(i_favorite_cmt)" : "12"
+   "session.i_user" : "1"
 }
 ```
