@@ -1,47 +1,4 @@
-### MainController
-### 메인화면
-#### /main/home
-### Request
-#### Request Field:
-| 필드명 | 타입 | 필수값 | 양식 | 설명 |
-|:---|:---|:---|:---| :--- |
-| i_board | string | true |  | 게시글 고유 번호 |
-
-#### Request HTTP Example:
-```css
-GET /user/join HTTP/1.1
-Content-Type: application/json;charset-UTF-8
-Accept: application/json;charset-UTF-8
-Host: localhost
-{
-   "i_board" : "1"
-}
-```
-### Response
-#### Response Field:
-| 필드명 | 타입 | 필수값 | 양식 | 설명 |
-|:---|:---|:---|:---| :--- |
-| i_board_list | Number | true | | 게시판 종류 |
-| board_list_nm | string | true | | board_list table join |
-| board_title | string | true | | 게시글 제목 |
-| i_user | Number | true | | 사용자 고유 번호 |
-| m_dt | Date | true | current_timestamp() | 수정 시간 |
-| favoriteBoard | Number | true |  | favorite_board table join for count |
-
-#### Response HTTP Example:
-```css
-HTTP/1.1 200 OK
-Content-Type: application/json;charset-UTF-8
-{
-   "i_board_list" : 2,
-   "board_list_nm" : "공지사항",
-   "board_title" : "긴급점검 공지",
-   "i_user" : "1"
-   "m_dt" : "2022-02-16 16:49:06"
-   "favoriteBoard" : "35"
-}
-```
-<br></br>
+### BoardController
 ### 게시판
 #### /main/menu/notice and /main/menu/community etc..
 ### Request
