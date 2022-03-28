@@ -41,7 +41,7 @@ Content-Type: application/json;charset-UTF-8
    "i_user" : "1"
    "user_nm" : "어드민"
    "m_dt" : "2022-02-16 16:49:06"
-   "favoriteBoard" : "35"
+   "count(i_favorite_board)" : "35"
    "board_hit" : "216"
 }
 ```
@@ -248,3 +248,44 @@ Content-Type: application/json;charset-UTF-8
    "stateMessage" : "No Content",
    "message" : "게시글이 삭제되었습니다."
 }
+```
+<br></br>
+### 게시글 상세페이지
+#### /main/menu/{i_board}
+### Request
+#### Request Field:
+| 필드명 | 타입 | 필수값 | 양식 | 설명 |
+|:---|:---|:---|:---| :--- |
+| i_board | Number | true |  | 게시글 고유 번호 |
+
+#### Request HTTP Example:
+```css
+GET /user/join HTTP/1.1
+Content-Type: application/json;charset-UTF-8
+Accept: application/json;charset-UTF-8
+Host: localhost
+{
+   "i_board" : "1"
+}
+```
+### Response
+#### Response Field:
+| 필드명 | 타입 | 필수값 | 양식 | 설명 |
+|:---|:---|:---|:---| :--- |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+| board_title | string | true | | 게시글 제목 |
+
+#### Response HTTP Example:
+```css
+HTTP/1.1 200 OK
+Content-Type: application/json;charset-UTF-8
+{
+   "board_list_nm" : "공지사항",
+}
+```
