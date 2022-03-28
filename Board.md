@@ -207,6 +207,7 @@ Content-Type: application/json;charset-UTF-8
    "board_title" : "긴급점검 공지"
    "board_ctnt" : "서버 문제로 인해 긴금점검 예정입니다."
 }
+```
 <br></br>
 ### 게시글 수정
 #### /main/menu
