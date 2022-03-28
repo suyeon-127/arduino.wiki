@@ -18,6 +18,6 @@
 | Content-Type | `appication/json;charset=UTF-8` | true | |
 | Url | `appication/json;charset=UTF-8` | true | |
 
-```java
+```c
 int a
 ```
