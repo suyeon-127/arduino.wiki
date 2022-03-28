@@ -18,6 +18,3 @@
 | Content-Type | `appication/json;charset=UTF-8` | true | |
 
 <span style="color:Yellow">노란 글씨입니다.</span>
-| Url | `appication/json;charset=UTF-8` | true | |
-
-<span style="color:yellow">노란 글씨입니다.</span>
