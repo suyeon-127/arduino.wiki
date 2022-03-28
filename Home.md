@@ -1,4 +1,4 @@
-Welcome to the arduino wiki!<br>
+Welcome to the arduino wiki!
 ~~~ arduino
 code block
 ~~~
