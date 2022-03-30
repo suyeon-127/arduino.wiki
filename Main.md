@@ -14,7 +14,7 @@ Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board" : "1"
+   "i_board" : 1
 }
 ```
 ### Response
@@ -37,13 +37,13 @@ Content-Type: application/json;charset-UTF-8
    "i_board_list" : 2,
    "board_list_nm" : "공지사항",
    "board_title" : "긴급점검 공지",
-   "i_user" : "1"
-   "m_dt" : "2022-02-16 16:49:06"
-   "favoriteBoard" : "35"
+   "i_user" : 1,
+   "m_dt" : "2022-02-16 16:49:06",
+   "favoriteBoard" : 35
 }
 ```
 <br></br>
-### 네이게이션
+### 네비게이션
 #### /main/home
 ### Request
 #### Request Field:
@@ -53,12 +53,12 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-GET /user/join HTTP/1.1
+GET /main/home HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board_list" : "2"
+   "i_board_list" : 2
 }
 ```
 ### Response
@@ -77,7 +77,7 @@ Content-Type: application/json;charset-UTF-8
 {
    "i_board_list" : 2,
    "board_list_nm" : "공지사항",
-   "board_id" : "1",
-   "board_order" : "0"
+   "board_id" : 1,
+   "board_order" : 0
 }
 ```
