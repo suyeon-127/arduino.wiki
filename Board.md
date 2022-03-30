@@ -9,12 +9,12 @@
 
 #### Request HTTP Example:
 ```css
-GET /user/join HTTP/1.1
+GET /main/menu/{board_list_nm} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board" : "1"
+   "i_board" : 1
 }
 ```
 ### Response
@@ -38,16 +38,16 @@ Content-Type: application/json;charset-UTF-8
    "i_board_list" : 2,
    "board_list_nm" : "공지사항",
    "board_title" : "긴급점검 공지",
-   "board.i_user" : "1"
+   "board.i_user" : 1,
    "board.user_nm" : "어드민"
    "m_dt" : "2022-02-16 16:49:06"
-   "count(i_favorite_board)" : "35"
-   "board_hit" : "216"
+   "count(i_favorite_board)" : 35,
+   "board_hit" : 216
 }
 ```
 <br></br>
 ### 게시글 작성화면
-#### /main/menu/newpost
+#### /main/menu/{board_list_nm}/newpost
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
@@ -56,13 +56,12 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-GET /user/join HTTP/1.1
+GET /main/menu/{board_list_nm}/newpost HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board_list" : "2"
-
+   "i_board_list" : 2
 }
 ```
 ### Response
@@ -80,8 +79,8 @@ Content-Type: application/json;charset-UTF-8
 }
 ```
 <br></br>
-### 게시글 작성
-#### /main/menu
+### 게시글 등록
+#### /main/menu/{board_list_nm}
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
@@ -93,16 +92,15 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-POST/user/join HTTP/1.1
+POST /main/menu/{board_list_nm} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board_list" : "2"
-   "board_title" : "긴급점검 공지"
-   "board_ctnt" : "서버 문제로 인해 긴급점검 예정입니다."
-   "session.i_user" : "1"
-
+   "i_board_list" : 2 ,
+   "board_title" : "긴급점검 공지" ,
+   "board_ctnt" : "서버 문제로 인해 긴급점검 예정입니다." ,
+   "session.i_user" : 1
 }
 ```
 ### Response
@@ -125,8 +123,8 @@ Content-Type: application/json;charset-UTF-8
 }
 ```
 <br></br>
-### 게시글 수정화면
-#### /main/menu
+### 게시글 수정 불러오기
+#### /main/menu/{board_list_nm}/{i_board}
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
@@ -136,13 +134,13 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-GET /user/join HTTP/1.1
+GET /main/menu/{board_list_nm}/{i_board} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board" : "1"
-   "session.i_user" : "1"
+   "i_board" : 1,
+   "session.i_user" : 1
 }
 ```
 ### Response
@@ -160,16 +158,16 @@ Host: localhost
 HTTP/1.1 200 OK
 Content-Type: application/json;charset-UTF-8
 {
-   "i_board" : "1"
-   "i_board_list" : "2"
-   "board_list_nm" : "공지사항"
-   "board_title" : "긴급점검 공지"
+   "i_board" : 1,
+   "i_board_list" : 2,
+   "board_list_nm" : "공지사항",
+   "board_title" : "긴급점검 공지",
    "board_ctnt" : "서버 문제로 인해 긴금점검 예정입니다."
 }
 ```
 <br></br>
-### 게시글 수정
-#### /main/menu
+### 게시글 수정 등록하기
+#### /main/menu/{board_list_nm}/{i_board}
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
@@ -181,15 +179,15 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-PUT/user/join HTTP/1.1
+PUT /main/menu/{board_list_nm}/{i_board} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-  "i_board_list" : "2"
-   "board_title" : "긴급점검 공지"
-   "board_ctnt" : "서버 문제 긴급점검 완료했습니다."
-   "session.i_user" : "1"
+  "i_board_list" : 2,
+   "board_title" : "긴급점검 공지",
+   "board_ctnt" : "서버 문제 긴급점검 완료했습니다.",
+   "session.i_user" : 1
 }
 ```
 ### Response
@@ -214,23 +212,22 @@ Content-Type: application/json;charset-UTF-8
 }
 ```
 <br></br>
-### 게시글 수정삭제
-#### /main/menu
+### 게시글 삭제
+#### /main/menu/{board_list_nm}/{i_board}
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
 |:---|:---|:---|:---| :--- |
 | i_board | Number | true |  | 게시글 고유 번호 |
-| session.i_user | Number | true |  | 사용자 고유 번호 |
 
 #### Request HTTP Example:
 ```css
-DELETE /user/join HTTP/1.1
+DELETE /main/menu/{board_list_nm}/{i_board} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board" : "1"
+   "i_board" : 1
 }
 ```
 ### Response
@@ -243,17 +240,17 @@ Host: localhost
 
 #### Response HTTP Example:
 ```css
-HTTP/1.1 204 No Content
+HTTP/1.1 200 OK
 Content-Type: application/json;charset-UTF-8
 {
-   "stateCode" : 204,
-   "stateMessage" : "No Content",
+   "stateCode" : 200,
+   "stateMessage" : "OK",
    "message" : "게시글이 삭제되었습니다."
 }
 ```
 <br></br>
 ### 게시글 상세페이지
-#### /main/menu/{i_board}
+#### /main/menu/{board_list_nm}/{i_board}
 ### Request
 #### Request Field:
 | 필드명 | 타입 | 필수값 | 양식 | 설명 |
@@ -262,12 +259,12 @@ Content-Type: application/json;charset-UTF-8
 
 #### Request HTTP Example:
 ```css
-GET /user/join HTTP/1.1
+GET /main/menu/{board_list_nm}/{i_board} HTTP/1.1
 Content-Type: application/json;charset-UTF-8
 Accept: application/json;charset-UTF-8
 Host: localhost
 {
-   "i_board" : "1"
+   "i_board" : 1
 }
 ```
 ### Response
@@ -283,14 +280,14 @@ Host: localhost
 | board.i_user | Number | true | | 게시글 작성자 고유 번호 |
 | board.user_nm | string | true | | 게시글 작성자 이름 |
 | count(i_favorite_board) | Number | true | | 게시글 좋아요 수 |
-| count(i_board_scrap) | Number | true | | 게시글 스크랩 수 |
+| count(i_board_storage) | Number | true | | 게시글 스크랩 수 |
 | i_cmt | Number | true | | 댓글 고유 번호 |
 | cmt.i_user | Number | true | | 댓글 작성자 고유 번호 |
-| cmd.user_nm | string | true | | 댓글 작성자 이름 |
-| bundle_ctnt | string | true | | 댓글 내용 |
-| bundle_id | Number | true | | 메인 댓글 고유 번호 |
-| bundle_order | Number | true | | 메인, 서브 댓글 구분 |
-| bundle_secret_state | Number | true | | 공개, 비밀 댓글 구분 |
+| cmt.user_nm | string | true | | 댓글 작성자 이름 |
+| cmt_ctnt | string | true | | 댓글 내용 |
+| cmt_id | Number | true | | 메인 댓글 고유 번호 |
+| cmt_order | Number | true | | 메인, 서브 댓글 구분 |
+| cmt_secret_state | Number | true | | 공개, 비밀 댓글 구분 |
 | count(i_favorite_cmt) | Number | true | | 댓글 좋아요 수 |
 | session.i_user | Number | true | | 사용자 고유 번호 |
 
@@ -313,10 +310,10 @@ Content-Type: application/json;charset-UTF-8
    "i_cmt" : "1",
    "cmt.i_user" : "4",
    "cmt.user_nm" : "어드민",
-   "bundle_ctnt" : "감사합니다",
-   "bundle_id" : "1",
-   "bundle_order" : "0",
-   "bundle_secret_state" : "0"
+   "cmt_ctnt" : "감사합니다",
+   "cmt_id" : "1",
+   "cmt_order" : "0",
+   "cmt_secret_state" : "0"
    "count(i_favorite_cmt)" : "12"
    "session.i_user" : "1"
 }
